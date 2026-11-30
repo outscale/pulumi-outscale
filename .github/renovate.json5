@@ -25,7 +25,8 @@
         "sdk/**",
         ".config/mise*.toml",
         ".devcontainer/**",
-        ".github/workflows/**"
+        ".github/workflows/**",
+        ".github/actions/**"
       ],
       "enabled": false
     },
