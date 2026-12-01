@@ -285,7 +285,7 @@ upstream: .make/upstream
 # - Run make ci-mgmt to apply the change locally.
 #
 ci-mgmt: .ci-mgmt.yaml
-	go run github.com/pulumiverse/projen-pulumi-providers/provider-ci@main generate
+	bash scripts/ci-mgmt.sh
 .PHONY: ci-mgmt
 
 # Start debug server for tfgen

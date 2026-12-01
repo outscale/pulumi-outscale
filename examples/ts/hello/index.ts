@@ -4,6 +4,7 @@ import * as cloudinit from "@pulumi/cloudinit";
 import { readFileSync } from "fs";
 
 const config = new pulumi.Config();
+const subregionName = outscale.getSubregionsOutput().subregions[0].subregionName;
 const script = readFileSync("./hello_startup.sh", "utf-8");
 
 // Get the latest Outscale image
@@ -73,13 +74,13 @@ const vm = new outscale.Vm("hello", {
     vmType: "tinav7.c1r1p2",
     keypairName: keypairName,
     securityGroupIds: [security_group.id],
-    placementSubregionName: "eu-west-2a",
+    placementSubregionName: subregionName,
     placementTenancy: "default",
     userData: resourceConf.rendered,
 });
 
 const volume = new outscale.Volume("hello", {
-    subregionName: "eu-west-2a",
+    subregionName: subregionName,
     volumeType: "gp2",
     size: 80,
 });

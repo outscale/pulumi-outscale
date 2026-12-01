@@ -4,6 +4,7 @@ import pulumi
 import pulumi_outscale as outscale
 
 CONFIG = pulumi.Config()
+SUBREGION_NAME = outscale.get_subregions().subregions[0].subregion_name
 
 # Get the latest Outscale image
 IMAGES = outscale.get_images(
@@ -27,7 +28,7 @@ NET = outscale.Net(ip_range="10.0.0.0/16", resource_name="demo-pulumi-net")
 SUBNET = outscale.Subnet(
     net_id=NET.id,
     ip_range="10.0.0.0/24",
-    subregion_name="eu-west-2a",
+    subregion_name=SUBREGION_NAME,
     resource_name="demo-pulumi-subnet",
 )
 IGW = outscale.InternetService(resource_name="demo-pulumi-igw")

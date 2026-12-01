@@ -5,6 +5,7 @@ import pulumi_cloudinit as cloudinit
 import pulumi_outscale as outscale
 
 CONFIG = pulumi.Config()
+SUBREGION_NAME = outscale.get_subregions().subregions[0].subregion_name
 
 IMAGES = outscale.get_images(
     filters=[
@@ -75,7 +76,7 @@ VM = outscale.Vm(
     vm_type="tinav7.c1r1p2",
     keypair_name=KEYPAIR.keypair_name,
     security_group_ids=[SECURITY_GROUP.id],
-    placement_subregion_name="eu-west-2a",
+    placement_subregion_name=SUBREGION_NAME,
     placement_tenancy="default",
     block_device_mappings=[
         outscale.VmBlockDeviceMappingArgs(

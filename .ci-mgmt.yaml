@@ -42,13 +42,18 @@ clean-github-workflows: false
 autoMergeProviderUpgrades: false
 github-app:
     enabled: false
+runner:
+    buildSdk: '{group: iac, labels: [authenticated, oapi]}'
 actions:
     preTest:
-        - name: Set OUTSCALE Credentials
-          run: |
-            echo "OUTSCALE_ACCESSKEYID=${{ secrets.OUTSCALE_ACCESSKEYID }}" >> $GITHUB_ENV
-            echo "OUTSCALE_REGION=${{ secrets.OUTSCALE_REGION }}" >> $GITHUB_ENV
-            echo "OUTSCALE_SECRETKEYID=${{ secrets.OUTSCALE_SECRETKEYID }}" >> $GITHUB_ENV
+        - name: "\U0001F512\U0001F9F9 Setup Vault & Frieza"
+          id: secrets
+          uses: outscale/.github/vault-frieza-clean@cc76c3e03f3c7a83a09914b1ed65b7fea5605fb8 # v1.5.1
+          with:
+            vault_role: ${{ github.repository_owner }}-${{ github.event.repository.name }}
+            providers: outscale_oapi
+            bypass_deletion_protection: true
+            exclude_resource_types: access_key
 license:
     ignore:
         # License are in a LICENSES folder
