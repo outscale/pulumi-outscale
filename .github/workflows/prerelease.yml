@@ -8,7 +8,6 @@ env:
   PULUMI_PROVIDER_AUTOMATION_TOKEN: ${{ secrets.PULUMI_PROVIDER_AUTOMATION_TOKEN }}
   PULUMI_PULUMI_ENABLE_JOURNALING: "true"
   TF_APPEND_USER_AGENT: pulumi
-
 jobs:
   prerequisites:
     permissions:
@@ -20,7 +19,6 @@ jobs:
       default_branch: ${{ github.event.repository.default_branch }}
       is_pr: ${{ github.event_name == 'pull_request' }}
       is_automated: ${{ github.actor == 'dependabot[bot]' }}
-
   build_provider:
     permissions:
       contents: read
@@ -29,7 +27,6 @@ jobs:
     secrets: inherit
     with:
       version: ${{ needs.prerequisites.outputs.version }}
-
   build_sdk:
     name: build_sdk
     needs: prerequisites
@@ -39,7 +36,6 @@ jobs:
       contents: write # For Renovate SDKs.
     with:
       version: ${{ needs.prerequisites.outputs.version }}
-
   lint:
     name: lint
     uses: ./.github/workflows/lint.yml
@@ -48,7 +44,6 @@ jobs:
     name: License Check
     uses: ./.github/workflows/license.yml
     secrets: inherit
-
   publish:
     name: publish
     permissions:
@@ -65,7 +60,6 @@ jobs:
       version: ${{ needs.prerequisites.outputs.version }}
       isPrerelease: true
       setLatestRelease: false
-
   test:
     uses: ./.github/workflows/test.yml
     needs:
@@ -74,12 +68,12 @@ jobs:
       - build_sdk
     permissions:
       contents: read
+      id-token: write
     secrets: inherit
     with:
       version: ${{ needs.prerequisites.outputs.version }}
-
 name: prerelease
 on:
   push:
     tags:
-    - v*.*.*-**
+      - v*.*.*-**

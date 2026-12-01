@@ -7,7 +7,6 @@ env:
   PULUMI_PROVIDER_AUTOMATION_TOKEN: ${{ secrets.PULUMI_PROVIDER_AUTOMATION_TOKEN }}
   PULUMI_PULUMI_ENABLE_JOURNALING: "true"
   TF_APPEND_USER_AGENT: pulumi
-
 jobs:
   prerequisites:
     permissions:
@@ -19,7 +18,6 @@ jobs:
       default_branch: ${{ github.event.repository.default_branch }}
       is_pr: ${{ github.event_name == 'pull_request' }}
       is_automated: ${{ github.actor == 'dependabot[bot]' }}
-
   build_provider:
     uses: ./.github/workflows/build_provider.yml
     needs: prerequisites
@@ -28,7 +26,6 @@ jobs:
       contents: read
     with:
       version: ${{ needs.prerequisites.outputs.version }}
-
   build_sdk:
     name: build_sdk
     needs: prerequisites
@@ -38,7 +35,6 @@ jobs:
       contents: write # For Renovate SDKs.
     with:
       version: ${{ needs.prerequisites.outputs.version }}
-
   post_build:
     name: post_build
     needs: prerequisites
@@ -48,7 +44,6 @@ jobs:
       contents: write # For Renovate SDKs.
     with:
       version: ${{ needs.prerequisites.outputs.version }}
-
   lint:
     name: lint
     uses: ./.github/workflows/lint.yml
@@ -57,7 +52,6 @@ jobs:
     name: License Check
     uses: ./.github/workflows/license.yml
     secrets: inherit
-
   publish:
     name: publish
     permissions:
@@ -75,7 +69,6 @@ jobs:
       setLatestRelease: false
       skipGoSdk: true
       skipJavaSdk: true
-
   tag_release_if_labeled_needs_release:
     name: Tag release if labeled as needs-release
     needs: publish
@@ -83,23 +76,22 @@ jobs:
     permissions:
       contents: read
     steps:
-    - name: Checkout Repo
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        persist-credentials: false
-    - name: check if this commit needs release
-      if: ${{ env.RELEASE_BOT_ENDPOINT != '' }}
-      uses: pulumi/action-release-by-pr-label@a90569296b805a3179b81c1860f5777073cc7aa2
-      with:
-        command: "release-if-needed"
-        repo: ${{ github.repository }}
-        commit: ${{ github.sha }}
-        slack_channel: C02MGR8JVST
-      env:
-        RELEASE_BOT_ENDPOINT: ${{ secrets.RELEASE_BOT_ENDPOINT }}
-        RELEASE_BOT_KEY: ${{ secrets.RELEASE_BOT_KEY }}
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
+      - name: Checkout Repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: check if this commit needs release
+        if: ${{ env.RELEASE_BOT_ENDPOINT != '' }}
+        uses: pulumi/action-release-by-pr-label@a90569296b805a3179b81c1860f5777073cc7aa2
+        with:
+          command: "release-if-needed"
+          repo: ${{ github.repository }}
+          commit: ${{ github.sha }}
+          slack_channel: C02MGR8JVST
+        env:
+          RELEASE_BOT_ENDPOINT: ${{ secrets.RELEASE_BOT_ENDPOINT }}
+          RELEASE_BOT_KEY: ${{ secrets.RELEASE_BOT_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   test:
     uses: ./.github/workflows/test.yml
     needs:
@@ -108,19 +100,19 @@ jobs:
       - build_sdk
     permissions:
       contents: read
+      id-token: write
     secrets: inherit
     with:
       version: ${{ needs.prerequisites.outputs.version }}
-
 name: main
 on:
   workflow_dispatch: {}
   push:
     branches:
-    - main
+      - main
     paths-ignore:
-    - "**.md"
+      - "**.md"
     tags-ignore:
-    - v*
-    - sdk/*
-    - "**"
+      - v*
+      - sdk/*
+      - "**"
