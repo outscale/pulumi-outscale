@@ -38,7 +38,6 @@ import (
 //				return err
 //			}
 //			_, err = outscale.NewOosBucketCors(ctx, "cors01", &outscale.OosBucketCorsArgs{
-//				Bucket: bucket01.ID(),
 //				Rules: outscale.OosBucketCorsRuleArray{
 //					&outscale.OosBucketCorsRuleArgs{
 //						AllowedHeaders: pulumi.StringArray{
@@ -70,6 +69,7 @@ import (
 //						MaxAgeSeconds: pulumi.Int(1200),
 //					},
 //				},
+//				Bucket: bucket01.ID(),
 //			})
 //			if err != nil {
 //				return err

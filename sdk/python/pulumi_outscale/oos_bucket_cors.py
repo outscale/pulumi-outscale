@@ -148,7 +148,6 @@ class OosBucketCors(pulumi.CustomResource):
 
         bucket01 = outscale.OosBucket("bucket01")
         cors01 = outscale.OosBucketCors("cors01",
-            bucket=bucket01.id,
             rules=[
                 {
                     "allowed_headers": [
@@ -169,7 +168,8 @@ class OosBucketCors(pulumi.CustomResource):
                     "allowed_origins": ["https://www.example.org"],
                     "max_age_seconds": 1200,
                 },
-            ])
+            ],
+            bucket=bucket01.id)
         ```
 
 
@@ -200,7 +200,6 @@ class OosBucketCors(pulumi.CustomResource):
 
         bucket01 = outscale.OosBucket("bucket01")
         cors01 = outscale.OosBucketCors("cors01",
-            bucket=bucket01.id,
             rules=[
                 {
                     "allowed_headers": [
@@ -221,7 +220,8 @@ class OosBucketCors(pulumi.CustomResource):
                     "allowed_origins": ["https://www.example.org"],
                     "max_age_seconds": 1200,
                 },
-            ])
+            ],
+            bucket=bucket01.id)
         ```
 
 

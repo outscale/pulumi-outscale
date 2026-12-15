@@ -28,7 +28,6 @@ import * as utilities from "./utilities";
  *     status: "Enabled",
  * });
  * const lifecycle01 = new outscale.OosBucketLifecycle("lifecycle01", {
- *     bucket: bucket01.id,
  *     rules: [{
  *         id: "expire",
  *         status: "Enabled",
@@ -37,6 +36,7 @@ import * as utilities from "./utilities";
  *         },
  *         filter: {},
  *     }],
+ *     bucket: bucket01.id,
  * }, {
  *     dependsOn: [versioning01],
  * });
@@ -54,7 +54,6 @@ import * as utilities from "./utilities";
  *     status: "Enabled",
  * });
  * const lifecycle02 = new outscale.OosBucketLifecycle("lifecycle02", {
- *     bucket: bucket02.id,
  *     rules: [{
  *         id: "expire",
  *         status: "Enabled",
@@ -70,6 +69,7 @@ import * as utilities from "./utilities";
  *             },
  *         },
  *     }],
+ *     bucket: bucket02.id,
  * }, {
  *     dependsOn: [versioning02],
  * });
