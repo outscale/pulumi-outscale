@@ -22,7 +22,6 @@ import * as utilities from "./utilities";
  *
  * const bucket01 = new outscale.OosBucket("bucket01", {});
  * const cors01 = new outscale.OosBucketCors("cors01", {
- *     bucket: bucket01.id,
  *     rules: [
  *         {
  *             allowedHeaders: [
@@ -44,6 +43,7 @@ import * as utilities from "./utilities";
  *             maxAgeSeconds: 1200,
  *         },
  *     ],
+ *     bucket: bucket01.id,
  * });
  * ```
  */

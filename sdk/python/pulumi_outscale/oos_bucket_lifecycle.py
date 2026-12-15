@@ -154,7 +154,6 @@ class OosBucketLifecycle(pulumi.CustomResource):
             bucket=bucket01.id,
             status="Enabled")
         lifecycle01 = outscale.OosBucketLifecycle("lifecycle01",
-            bucket=bucket01.id,
             rules=[{
                 "id": "expire",
                 "status": "Enabled",
@@ -163,6 +162,7 @@ class OosBucketLifecycle(pulumi.CustomResource):
                 },
                 "filter": {},
             }],
+            bucket=bucket01.id,
             opts = pulumi.ResourceOptions(depends_on=[versioning01]))
         ```
 
@@ -177,7 +177,6 @@ class OosBucketLifecycle(pulumi.CustomResource):
             bucket=bucket02.id,
             status="Enabled")
         lifecycle02 = outscale.OosBucketLifecycle("lifecycle02",
-            bucket=bucket02.id,
             rules=[{
                 "id": "expire",
                 "status": "Enabled",
@@ -193,6 +192,7 @@ class OosBucketLifecycle(pulumi.CustomResource):
                     },
                 },
             }],
+            bucket=bucket02.id,
             opts = pulumi.ResourceOptions(depends_on=[versioning02]))
         ```
 
@@ -231,7 +231,6 @@ class OosBucketLifecycle(pulumi.CustomResource):
             bucket=bucket01.id,
             status="Enabled")
         lifecycle01 = outscale.OosBucketLifecycle("lifecycle01",
-            bucket=bucket01.id,
             rules=[{
                 "id": "expire",
                 "status": "Enabled",
@@ -240,6 +239,7 @@ class OosBucketLifecycle(pulumi.CustomResource):
                 },
                 "filter": {},
             }],
+            bucket=bucket01.id,
             opts = pulumi.ResourceOptions(depends_on=[versioning01]))
         ```
 
@@ -254,7 +254,6 @@ class OosBucketLifecycle(pulumi.CustomResource):
             bucket=bucket02.id,
             status="Enabled")
         lifecycle02 = outscale.OosBucketLifecycle("lifecycle02",
-            bucket=bucket02.id,
             rules=[{
                 "id": "expire",
                 "status": "Enabled",
@@ -270,6 +269,7 @@ class OosBucketLifecycle(pulumi.CustomResource):
                     },
                 },
             }],
+            bucket=bucket02.id,
             opts = pulumi.ResourceOptions(depends_on=[versioning02]))
         ```
 
