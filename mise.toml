@@ -2,5 +2,5 @@
 [tools]
 pulumi = "3.278.0"
 go = "1.27.0"
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 "vfox-pulumi:pulumi/pulumi-converter-terraform" = "1.4.0"
